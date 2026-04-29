@@ -1,0 +1,162 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+
+export function Hero() {
+  const [visible, setVisible] = useState(false)
+  const [checkIn, setCheckIn] = useState('')
+  const [checkOut, setCheckOut] = useState('')
+  const [guests, setGuests] = useState('')
+  const ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const timer = setTimeout(() => setVisible(true), 200)
+    return () => clearTimeout(timer)
+  }, [])
+
+  // Obtener la fecha de hoy en formato YYYY-MM-DD
+  const getTodayDate = () => {
+    const today = new Date()
+    return today.toISOString().split('T')[0]
+  }
+
+  // Obtener la fecha mínima para checkout (día después del check-in)
+  const getMinCheckOutDate = () => {
+    if (!checkIn) return getTodayDate()
+    const checkInDate = new Date(checkIn)
+    const nextDay = new Date(checkInDate.getTime() + 24 * 60 * 60 * 1000)
+    return nextDay.toISOString().split('T')[0]
+  }
+
+  const handleCheckInChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newCheckIn = e.target.value
+    setCheckIn(newCheckIn)
+    // Limpiar checkout si es anterior al nuevo check-in
+    if (checkOut && checkOut <= newCheckIn) {
+      setCheckOut('')
+    }
+  }
+
+  const handleWhatsAppClick = () => {
+    const whatsappNumber = '+573001234567'
+    const reservationText = `Hola, me gustaría consultar disponibilidad en Smaragdus Hotel con los siguientes datos:\n\n📅 Check-in: ${checkIn || 'No especificado'}\n📅 Check-out: ${checkOut || 'No especificado'}\n👥 Huéspedes: ${guests || 'No especificado'}`
+    const whatsappURL = `https://wa.me/${whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(reservationText)}`
+    window.open(whatsappURL, '_blank')
+  }
+
+  return (
+    <section ref={ref} className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/hero-hotel.jpg"
+          alt="Smaragdus Hotel en Chivor, Boyacá"
+          fill
+          className={`object-cover transition-transform duration-[2s] ease-out ${
+            visible ? 'scale-100' : 'scale-110'
+          }`}
+          priority
+        />
+        <div className="absolute inset-0 bg-black/40" />
+      </div>
+
+      {/* Content */}
+      <div className="relative z-10 px-6 w-full">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+          {/* Left: Copy */}
+          <div>
+            <div
+              className={`overflow-hidden mb-6 transition-all duration-1000 delay-500 ${
+                visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+              }`}
+            >
+              <p className="text-accent font-light tracking-widest text-xs uppercase">
+                Chivor — Boyacá — Colombia
+              </p>
+            </div>
+
+            <div
+              className={`transition-all duration-1000 delay-700 ${
+                visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+              }`}
+            >
+              <h1 className="text-[clamp(2.5rem,5vw,4.5rem)] font-light leading-[1.1] tracking-tight text-white text-balance mb-6">
+                Lujo en el Corazón de Esmeraldas
+              </h1>
+              <p className="text-lg text-white/80 leading-relaxed mb-8 max-w-md">
+                Descubre un refugio de elegancia en Chivor. Donde las montañas de Boyacá se encuentran con el lujo y la naturaleza.
+              </p>
+            </div>
+
+            <div
+              className={`transition-all duration-1000 delay-1000 ${
+                visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+              }`}
+            >
+              <Button className="bg-accent hover:bg-accent/90 text-white px-8 py-2">
+                Explorar
+              </Button>
+            </div>
+          </div>
+
+          {/* Right: Booking Widget */}
+          <div
+            className={`transition-all duration-1000 delay-1000 ${
+              visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
+          >
+            <div className="bg-white/10 backdrop-blur-md rounded-lg p-8 border border-white/20">
+              <h3 className="text-white font-light text-xl mb-6">Consulta Disponibilidad</h3>
+              <div className="space-y-4">
+                <div>
+                  <label className="text-white/70 text-sm block mb-2 font-light">Check-in</label>
+                  <Input 
+                    type="date"
+                    value={checkIn}
+                    onChange={handleCheckInChange}
+                    min={getTodayDate()}
+                    className="bg-white/10 border-white/20 text-white placeholder-white/50 focus:bg-white/20 focus:border-accent/50" 
+                  />
+                </div>
+                <div>
+                  <label className="text-white/70 text-sm block mb-2 font-light">Check-out</label>
+                  <Input 
+                    type="date"
+                    value={checkOut}
+                    onChange={(e) => setCheckOut(e.target.value)}
+                    min={getMinCheckOutDate()}
+                    disabled={!checkIn}
+                    className={`border-white/20 placeholder-white/50 focus:bg-white/20 focus:border-accent/50 ${
+                      checkIn 
+                        ? 'bg-white/10 text-white' 
+                        : 'bg-white/5 text-white/40 cursor-not-allowed'
+                    }`}
+                  />
+                </div>
+                <div>
+                  <label className="text-white/70 text-sm block mb-2 font-light">Huéspedes</label>
+                  <Input 
+                    type="number" 
+                    placeholder="2"
+                    value={guests}
+                    onChange={(e) => setGuests(e.target.value)}
+                    className="bg-white/10 border-white/20 text-white placeholder-white/50 focus:bg-white/20 focus:border-accent/50" 
+                  />
+                </div>
+                <Button 
+                  onClick={handleWhatsAppClick}
+                  className="w-full bg-accent hover:bg-accent/90 text-white mt-6 font-light"
+                >
+                  Consultar Disponibilidad
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

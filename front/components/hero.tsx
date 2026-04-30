@@ -1,8 +1,11 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+
+const WHATSAPP_NUMBER = '+573001234567'
 
 export function Hero() {
   const [visible, setVisible] = useState(false)
@@ -65,25 +68,30 @@ export function Hero() {
   }
 
   const handleWhatsAppClick = () => {
-    const whatsappNumber = '+573001234567'
     const reservationText = `Hola, me gustaría consultar disponibilidad en Smaragdus Hotel con los siguientes datos:\n\n📅 Check-in: ${checkIn || 'No especificado'}\n📅 Check-out: ${checkOut || 'No especificado'}\n👥 Huéspedes: ${guests || 'No especificado'}`
-    const whatsappURL = `https://wa.me/${whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(reservationText)}`
+    const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, '')}?text=${encodeURIComponent(reservationText)}`
     window.open(whatsappURL, '_blank')
   }
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background video */}
+      {/* Background — imagen LCP con priority, video carga diferida */}
       <div className="absolute inset-0 z-0">
-        {/* Placeholder imagen — visible hasta que el video esté listo en el seg 1 */}
-        <img
-          src="/fachada_delantera.jpg"
-          alt=""
-          aria-hidden="true"
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
+        <div
+          className={`absolute inset-0 transition-opacity duration-700 ${
             videoReady ? 'opacity-0 pointer-events-none' : 'opacity-100'
           }`}
-        />
+        >
+          <Image
+            src="/fachada_delantera.jpg"
+            alt="Fachada del Smaragdus Hotel en Chivor, Boyacá"
+            fill
+            priority
+            fetchPriority="high"
+            className="object-cover"
+            sizes="100vw"
+          />
+        </div>
         <video
           ref={videoRef}
           className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
@@ -92,7 +100,7 @@ export function Hero() {
           muted
           loop
           playsInline
-          preload="auto"
+          preload="none"
         >
           <source src="/video.mp4" type="video/mp4" />
         </video>

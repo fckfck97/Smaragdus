@@ -3,6 +3,10 @@
 import { ArrowUpRight } from "lucide-react"
 import { useScrollReveal } from "@/hooks/use-scroll-reveal"
 
+// ← REEMPLAZAR con número real antes de desplegar a producción
+const PHONE_DISPLAY = '+57 (8) XXXX-XXXX'
+const PHONE_HREF = 'tel:+578XXXXXXXX'
+
 export function ContactSection() {
   const { ref: headRef, isVisible: headVisible } = useScrollReveal(0.15)
   const { ref: bodyRef, isVisible: bodyVisible } = useScrollReveal(0.1)
@@ -52,18 +56,21 @@ export function ContactSection() {
                 Chivor, Boyacá<br />
                 Colombia
               </p>
-              <p className="text-sm text-background/70 mt-4 font-light">
-                +57 (8) XXXX-XXXX
-              </p>
+              <a
+                href={PHONE_HREF}
+                className="text-sm text-background/70 mt-4 font-light block hover:text-background transition-colors duration-300"
+              >
+                {PHONE_DISPLAY}
+              </a>
             </div>
             <div>
               <p className="text-[11px] tracking-[0.3em] uppercase text-background/50 mb-5 font-light">
                 Redes Sociales
               </p>
               <p className="text-sm text-background/70 font-light">
-                <a 
-                  href="https://www.instagram.com/smaragdushotel/" 
-                  target="_blank" 
+                <a
+                  href="https://www.instagram.com/smaragdushotel/"
+                  target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-background transition-colors duration-300"
                 >

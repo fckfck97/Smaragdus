@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { useScrollReveal } from "@/hooks/use-scroll-reveal"
 
 export function RestaurantSection() {
@@ -30,14 +31,15 @@ export function RestaurantSection() {
           mainVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
         }`}
       >
-        <div className="overflow-hidden group">
-          <img
+        <div className="overflow-hidden group relative aspect-[16/7]">
+          <Image
             src="/restaurante.jpeg"
-            alt="Restaurante Smaragdus Hotel"
-            className="w-full aspect-[16/7] object-cover transition-transform duration-[1000ms] ease-out group-hover:scale-[1.03]"
+            alt="Restaurante gastronómico del Smaragdus Hotel, Chivor Boyacá"
+            fill
+            className="object-cover transition-transform duration-[1000ms] ease-out group-hover:scale-[1.03]"
+            sizes="(max-width: 768px) 100vw, 90vw"
           />
         </div>
-
       </div>
 
       {/* Fachada — two images side by side */}
@@ -48,21 +50,29 @@ export function RestaurantSection() {
         }`}
       >
         <div className="overflow-hidden group">
-          <img
-            src="/fachada_delantera.jpg"
-            alt="Fachada delantera Smaragdus Hotel"
-            className="w-full aspect-[4/3] object-cover transition-transform duration-[1000ms] ease-out group-hover:scale-[1.03]"
-          />
+          <div className="relative aspect-[4/3]">
+            <Image
+              src="/fachada_delantera.jpg"
+              alt="Fachada delantera del Smaragdus Hotel en Chivor, Boyacá"
+              fill
+              className="object-cover transition-transform duration-[1000ms] ease-out group-hover:scale-[1.03]"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+          </div>
           <p className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mt-3 font-light">
             Vista Delantera
           </p>
         </div>
         <div className="overflow-hidden group">
-          <img
-            src="/fachada_trasera.jpeg"
-            alt="Fachada trasera Smaragdus Hotel"
-            className="w-full aspect-[4/3] object-cover transition-transform duration-[1000ms] ease-out group-hover:scale-[1.03]"
-          />
+          <div className="relative aspect-[4/3]">
+            <Image
+              src="/fachada_trasera.jpeg"
+              alt="Fachada trasera del Smaragdus Hotel con vistas a la montaña, Boyacá"
+              fill
+              className="object-cover transition-transform duration-[1000ms] ease-out group-hover:scale-[1.03]"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+          </div>
           <p className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mt-3 font-light">
             Vista Trasera
           </p>

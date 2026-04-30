@@ -3,6 +3,9 @@
 import { MessageCircle } from 'lucide-react'
 import { useState, useEffect } from 'react'
 
+// ← REEMPLAZAR con número real antes de desplegar a producción
+const WHATSAPP_NUMBER = '+573001234567'
+
 export function WhatsAppButton() {
   const [visible, setVisible] = useState(false)
 
@@ -11,9 +14,8 @@ export function WhatsAppButton() {
     return () => clearTimeout(timer)
   }, [])
 
-  const whatsappNumber = '+573001234567'
   const message = 'Hola, me gustaría obtener información sobre Smaragdus Hotel'
-  const whatsappURL = `https://wa.me/${whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`
+  const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`
 
   return (
     <a

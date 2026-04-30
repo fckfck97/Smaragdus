@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import { ArrowUpRight } from "lucide-react"
 import { useScrollReveal } from "@/hooks/use-scroll-reveal"
 
@@ -57,13 +58,15 @@ function ExperienceCard({
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      <div className="overflow-hidden">
-        <img
-          src={experience.image || "/placeholder.svg"}
+      <div className={`overflow-hidden relative ${aspectClass}`}>
+        <Image
+          src={experience.image}
           alt={experience.title}
-          className={`w-full ${aspectClass} object-cover transition-all duration-[800ms] ease-out ${
+          fill
+          className={`object-cover transition-all duration-[800ms] ease-out ${
             hovered ? "scale-[1.04]" : "scale-100"
           }`}
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
       </div>
       <div className="p-6 md:p-8 flex items-start justify-between">

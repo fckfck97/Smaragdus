@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import { useScrollReveal } from "@/hooks/use-scroll-reveal"
 
 const stats = [
@@ -84,11 +85,13 @@ export function StudioSection() {
         }`}
       >
         {/* Main image */}
-        <div className="overflow-hidden mb-3">
-          <img
+        <div className="overflow-hidden mb-3 relative aspect-[16/7]">
+          <Image
             src={roomImages[active].src}
             alt={roomImages[active].label}
-            className="w-full aspect-[16/7] object-cover transition-all duration-700 ease-out"
+            fill
+            className="object-cover transition-all duration-700 ease-out"
+            sizes="(max-width: 768px) 100vw, 90vw"
           />
         </div>
 
@@ -102,11 +105,15 @@ export function StudioSection() {
                 active === i ? "ring-2 ring-accent ring-offset-2 ring-offset-primary" : "opacity-60 hover:opacity-100"
               }`}
             >
-              <img
-                src={img.src}
-                alt={img.label}
-                className="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"
-              />
+              <div className="relative aspect-[4/3]">
+                <Image
+                  src={img.src}
+                  alt={img.label}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 768px) 20vw, 15vw"
+                />
+              </div>
               <div className={`absolute inset-0 bg-black/30 transition-opacity duration-300 ${active === i ? "opacity-0" : "opacity-0 group-hover:opacity-0"}`} />
             </button>
           ))}

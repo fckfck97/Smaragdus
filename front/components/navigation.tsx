@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import { Menu, X } from "lucide-react"
 
@@ -15,18 +15,25 @@ export function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
-  const [lastScrollY, setLastScrollY] = useState(0)
+  const lastScrollY = useRef(0)
 
   useEffect(() => {
+    let rafId: number
     const handleScroll = () => {
-      const currentY = window.scrollY
-      setScrolled(currentY > 60)
-      setHidden(currentY > lastScrollY && currentY > 400)
-      setLastScrollY(currentY)
+      cancelAnimationFrame(rafId)
+      rafId = requestAnimationFrame(() => {
+        const currentY = window.scrollY
+        setScrolled(currentY > 60)
+        setHidden(currentY > lastScrollY.current && currentY > 400)
+        lastScrollY.current = currentY
+      })
     }
     window.addEventListener("scroll", handleScroll, { passive: true })
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [lastScrollY])
+    return () => {
+      window.removeEventListener("scroll", handleScroll)
+      cancelAnimationFrame(rafId)
+    }
+  }, [])
 
   return (
     <header
@@ -62,7 +69,7 @@ export function Navigation() {
 
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className={`md:hidden transition-colors duration-500 ${
+          className={`md:hidden min-h-[48px] min-w-[48px] flex items-center justify-center transition-colors duration-500 ${
             scrolled || isOpen ? "text-foreground" : "text-background"
           }`}
           aria-label={isOpen ? "Close menu" : "Open menu"}

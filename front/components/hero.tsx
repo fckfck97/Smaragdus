@@ -1,29 +1,54 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 
 export function Hero() {
   const [visible, setVisible] = useState(false)
+  const [videoReady, setVideoReady] = useState(false)
   const [checkIn, setCheckIn] = useState('')
   const [checkOut, setCheckOut] = useState('')
   const [guests, setGuests] = useState('')
-  const ref = useRef<HTMLDivElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
     const timer = setTimeout(() => setVisible(true), 200)
     return () => clearTimeout(timer)
   }, [])
 
-  // Obtener la fecha de hoy en formato YYYY-MM-DD
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+
+    const startFromSecond1 = () => {
+      video.currentTime = 1
+    }
+
+    const onSeeked = () => {
+      video.play().catch(() => {})
+      setVideoReady(true)
+    }
+
+    if (video.readyState >= 1) {
+      startFromSecond1()
+    } else {
+      video.addEventListener('loadedmetadata', startFromSecond1, { once: true })
+    }
+
+    video.addEventListener('seeked', onSeeked, { once: true })
+
+    return () => {
+      video.removeEventListener('loadedmetadata', startFromSecond1)
+      video.removeEventListener('seeked', onSeeked)
+    }
+  }, [])
+
   const getTodayDate = () => {
     const today = new Date()
     return today.toISOString().split('T')[0]
   }
 
-  // Obtener la fecha mínima para checkout (día después del check-in)
   const getMinCheckOutDate = () => {
     if (!checkIn) return getTodayDate()
     const checkInDate = new Date(checkIn)
@@ -34,7 +59,6 @@ export function Hero() {
   const handleCheckInChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newCheckIn = e.target.value
     setCheckIn(newCheckIn)
-    // Limpiar checkout si es anterior al nuevo check-in
     if (checkOut && checkOut <= newCheckIn) {
       setCheckOut('')
     }
@@ -48,19 +72,31 @@ export function Hero() {
   }
 
   return (
-    <section ref={ref} className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background */}
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Background video */}
       <div className="absolute inset-0 z-0">
-        <Image
-          src="/hero-hotel.jpg"
-          alt="Smaragdus Hotel en Chivor, Boyacá"
-          fill
-          className={`object-cover transition-transform duration-[2s] ease-out ${
-            visible ? 'scale-100' : 'scale-110'
+        {/* Placeholder imagen — visible hasta que el video esté listo en el seg 1 */}
+        <img
+          src="/fachada_delantera.jpg"
+          alt=""
+          aria-hidden="true"
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
+            videoReady ? 'opacity-0 pointer-events-none' : 'opacity-100'
           }`}
-          priority
         />
-        <div className="absolute inset-0 bg-black/40" />
+        <video
+          ref={videoRef}
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
+            videoReady ? 'opacity-100' : 'opacity-0'
+          }`}
+          muted
+          loop
+          playsInline
+          preload="auto"
+        >
+          <source src="/video.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-black/45" />
       </div>
 
       {/* Content */}
@@ -113,40 +149,40 @@ export function Hero() {
               <div className="space-y-4">
                 <div>
                   <label className="text-white/70 text-sm block mb-2 font-light">Check-in</label>
-                  <Input 
+                  <Input
                     type="date"
                     value={checkIn}
                     onChange={handleCheckInChange}
                     min={getTodayDate()}
-                    className="bg-white/10 border-white/20 text-white placeholder-white/50 focus:bg-white/20 focus:border-accent/50" 
+                    className="bg-white/10 border-white/20 text-white placeholder-white/50 focus:bg-white/20 focus:border-accent/50"
                   />
                 </div>
                 <div>
                   <label className="text-white/70 text-sm block mb-2 font-light">Check-out</label>
-                  <Input 
+                  <Input
                     type="date"
                     value={checkOut}
                     onChange={(e) => setCheckOut(e.target.value)}
                     min={getMinCheckOutDate()}
                     disabled={!checkIn}
                     className={`border-white/20 placeholder-white/50 focus:bg-white/20 focus:border-accent/50 ${
-                      checkIn 
-                        ? 'bg-white/10 text-white' 
+                      checkIn
+                        ? 'bg-white/10 text-white'
                         : 'bg-white/5 text-white/40 cursor-not-allowed'
                     }`}
                   />
                 </div>
                 <div>
                   <label className="text-white/70 text-sm block mb-2 font-light">Huéspedes</label>
-                  <Input 
-                    type="number" 
+                  <Input
+                    type="number"
                     placeholder="2"
                     value={guests}
                     onChange={(e) => setGuests(e.target.value)}
-                    className="bg-white/10 border-white/20 text-white placeholder-white/50 focus:bg-white/20 focus:border-accent/50" 
+                    className="bg-white/10 border-white/20 text-white placeholder-white/50 focus:bg-white/20 focus:border-accent/50"
                   />
                 </div>
-                <Button 
+                <Button
                   onClick={handleWhatsAppClick}
                   className="w-full bg-accent hover:bg-accent/90 text-white mt-6 font-light"
                 >

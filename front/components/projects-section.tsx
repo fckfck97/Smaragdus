@@ -8,32 +8,44 @@ const experiences = [
   {
     title: "Minas de Esmeralda",
     category: "Aventura",
-    description: "Descubre la magia del proceso de extracción de esmeraldas",
+    description: "Descubre la magia del proceso de extracción de esmeraldas en las minas más famosas de Colombia.",
     image: "/experience-mines.jpg",
+    large: true,
   },
   {
     title: "Lago Azul de Chivor",
     category: "Naturaleza",
-    description: "Vistas panorámicas de las aguas cristalinas",
+    description: "Vistas panorámicas de las aguas cristalinas del embalse de Chivor.",
     image: "/experience-lake.jpg",
+    large: false,
   },
   {
     title: "Senderos de Montaña",
     category: "Senderismo",
-    description: "Explore las rutas más hermosas de Boyacá",
+    description: "Explore las rutas más hermosas de Boyacá rodeado de naturaleza.",
     image: "/experience-hiking.jpg",
+    large: false,
   },
   {
     title: "Spa y Bienestar",
     category: "Relax",
-    description: "Renueva tu cuerpo y mente con nuestros tratamientos",
+    description: "Renueva tu cuerpo y mente con nuestros tratamientos exclusivos.",
     image: "/experience-spa.jpg",
+    large: false,
   },
 ]
 
-function ExperienceCard({ experience, index }: { experience: typeof experiences[0]; index: number }) {
+function ExperienceCard({
+  experience,
+  aspectClass,
+  delay = 0,
+}: {
+  experience: (typeof experiences)[0]
+  aspectClass: string
+  delay?: number
+}) {
   const [hovered, setHovered] = useState(false)
-  const { ref, isVisible } = useScrollReveal(0.1)
+  const { ref, isVisible } = useScrollReveal(0.08)
 
   return (
     <div
@@ -41,7 +53,7 @@ function ExperienceCard({ experience, index }: { experience: typeof experiences[
       className={`bg-background group cursor-pointer transition-all duration-700 ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
       }`}
-      style={{ transitionDelay: `${(index % 2) * 150}ms` }}
+      style={{ transitionDelay: `${delay}ms` }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
@@ -49,7 +61,7 @@ function ExperienceCard({ experience, index }: { experience: typeof experiences[
         <img
           src={experience.image || "/placeholder.svg"}
           alt={experience.title}
-          className={`w-full aspect-[4/3] object-cover transition-all duration-[800ms] ease-out ${
+          className={`w-full ${aspectClass} object-cover transition-all duration-[800ms] ease-out ${
             hovered ? "scale-[1.04]" : "scale-100"
           }`}
         />
@@ -63,9 +75,7 @@ function ExperienceCard({ experience, index }: { experience: typeof experiences[
             <p className="text-[11px] tracking-[0.1em] uppercase text-muted-foreground mb-3">
               {experience.category}
             </p>
-            <p className="text-sm text-muted-foreground/70 font-light">
-              {experience.description}
-            </p>
+            <p className="text-sm text-muted-foreground/70 font-light">{experience.description}</p>
           </div>
         </div>
         <ArrowUpRight
@@ -81,6 +91,8 @@ function ExperienceCard({ experience, index }: { experience: typeof experiences[
 export function ProjectsSection() {
   const { ref, isVisible } = useScrollReveal(0.05)
 
+  const [featured, ...rest] = experiences
+
   return (
     <section id="experiences" className="px-6 py-28 md:px-12 lg:px-20 md:py-36">
       <div
@@ -90,9 +102,7 @@ export function ProjectsSection() {
         }`}
       >
         <div>
-          <p className="text-[11px] tracking-[0.3em] uppercase text-accent mb-3">
-            Descubre
-          </p>
+          <p className="text-[11px] tracking-[0.3em] uppercase text-accent mb-3">Descubre</p>
           <h2 className="text-3xl md:text-[2.75rem] font-light tracking-tight text-foreground">
             Experiencias Únicas
           </h2>
@@ -102,9 +112,15 @@ export function ProjectsSection() {
         </span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-border">
-        {experiences.map((experience, index) => (
-          <ExperienceCard key={experience.title} experience={experience} index={index} />
+      {/* Featured card — full width */}
+      <div className="mb-px bg-border">
+        <ExperienceCard experience={featured} aspectClass="aspect-[16/7]" delay={0} />
+      </div>
+
+      {/* Remaining cards — 3-column grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border">
+        {rest.map((exp, i) => (
+          <ExperienceCard key={exp.title} experience={exp} aspectClass="aspect-[4/3]" delay={i * 100} />
         ))}
       </div>
     </section>

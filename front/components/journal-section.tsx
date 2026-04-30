@@ -27,7 +27,7 @@ const testimonials = [
 ]
 
 function TestimonialEntry({ entry, index }: { entry: typeof testimonials[0]; index: number }) {
-  const { ref, isVisible } = useScrollReveal(0.1)
+  const { ref, isVisible } = useScrollReveal<HTMLAnchorElement>(0.1)
 
   return (
     <a

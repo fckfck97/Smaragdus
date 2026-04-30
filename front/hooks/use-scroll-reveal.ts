@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState } from "react"
 
-export function useScrollReveal(threshold = 0.15) {
-  const ref = useRef<HTMLDivElement>(null)
+export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.15) {
+  const ref = useRef<T>(null)
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
-    const el = ref.current
+    const el = ref.current as HTMLElement
     if (!el) return
 
     const observer = new IntersectionObserver(

@@ -10,7 +10,7 @@ import { ContactSection } from "@/components/contact-section"
 import { Footer } from "@/components/footer"
 
 export const metadata: Metadata = {
-  title: 'Lujo en Chivor, Boyacá, Colombia',
+  title: 'Smaragdus Hotel | Hotel de Lujo en Chivor, Boyacá',
   description:
     'Hotel de lujo en Chivor, Boyacá. 45 habitaciones y 8 suites premium con vistas a la montaña, experiencias en mina de esmeraldas, restaurante gastronómico y spa. Reserva directa disponible.',
   alternates: {

@@ -4,7 +4,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: 'https://smaragdushotel.com',
-      lastModified: new Date('2024-01-01'),
+      lastModified: new Date(),
     },
   ]
 }

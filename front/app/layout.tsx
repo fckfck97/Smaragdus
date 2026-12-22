@@ -10,7 +10,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 export const metadata: Metadata = {
   metadataBase: new URL('https://smaragdushotel.com'),
   title: {
-    default: 'Lujo en Chivor, Boyacá, Colombia',
+    default: 'Smaragdus Hotel | Lujo en Chivor, Boyacá, Colombia',
     template: '%s | Smaragdus Hotel',
   },
   description: 'Hotel de lujo en Chivor, Boyacá, Colombia. 45 habitaciones con vistas a la montaña, experiencias en mina de esmeraldas, restaurante y bienestar. Abierto desde 2024.',
@@ -96,7 +96,7 @@ const hotelSchema = {
   ],
   hasMap: 'https://maps.google.com/?q=Chivor+Boyaca+Colombia',
   sameAs: [
-    'https://www.instagram.com/smaragdus/',
+    'https://www.instagram.com/smaragdushotel/',
   ],
   openingDate: '2024-01-01',
 }

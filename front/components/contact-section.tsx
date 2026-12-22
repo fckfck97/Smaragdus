@@ -21,7 +21,7 @@ export function ContactSection() {
           }`}
         >
           <p className="text-[11px] tracking-[0.3em] uppercase text-accent mb-8 font-light">
-            Contactanos
+            Contáctanos
           </p>
           <h2 className="text-3xl md:text-4xl lg:text-[2.75rem] font-light leading-[1.15] tracking-tight text-balance">
             Planea tu próxima{" "}<br />
